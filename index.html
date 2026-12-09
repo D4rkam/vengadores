@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Misión Vengadores</title>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--bg:#fff6dc;--card:#fff;--ink:#14141c;--red:#e62429;--gold:#f5b800;--ok:#1a9d4b;--line:#14141c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -122,7 +121,6 @@ const INTRO="¡Agente! Te necesitamos. Solo una verdadera heroína puede complet
 const $=s=>document.querySelector(s);
 const app=$('#app');
 let S={lvl:0,qi:0,phase:'intro'};
-let stream=null,raf=null;
 try{const r=localStorage.getItem('mv');if(r)S=JSON.parse(r)}catch(e){}
 const save=()=>{try{localStorage.setItem('mv',JSON.stringify(S))}catch(e){}};
 const norm=t=>String(t).trim().toUpperCase();
@@ -130,9 +128,8 @@ const norm=t=>String(t).trim().toUpperCase();
 const TH=[{a:"#e62429",d:"#4a0709",w:"ORÍGENES"},{a:"#1fa463",d:"#06311f",w:"GUARDIANES"},{a:"#1d5fd6",d:"#08224f",w:"LEGENDARIOS"},{a:"#8a45f0",d:"#2a0b57",w:"WAKANDA"},{a:"#d12a9f",d:"#4a0a3a",w:"CÓSMICO"},{a:"#e62429",d:"#2b0405",w:"FINAL"}];
 function theme(i){const t=TH[i]||TH[0],r=document.documentElement.style;r.setProperty('--a',t.a);r.setProperty('--d',t.d);document.body.classList.toggle('bp',i===2);$('#ghost').textContent=t.w}
 function render(){
-  stopScan();
   const h=location.hash.slice(1),k=LEVELS.findIndex(l=>l.code&&norm(l.code)===norm(h));
-  if(k>S.lvl){S={lvl:k,qi:0,phase:'quiz'};save()}
+  if(k>S.lvl){S={lvl:k,qi:0,phase:'cong'};save()}
   if(location.hash==='#creador')return creator();
   const L=LEVELS[S.lvl];theme(S.phase==='intro'?0:S.lvl);
   if(S.phase==='intro'){
@@ -140,6 +137,12 @@ function render(){
     <div class="card"><p>${INTRO}</p><p><b>${LEVELS.length} niveles</b> te separan del premio.</p>
     <button class="btn" id="go">¡Aceptar misión!</button></div>`;
     $('#go').onclick=()=>{S.phase='quiz';save();render()};
+  }else if(S.phase==='cong'){
+    app.innerHTML=`<span class="tag">QR ENCONTRADO</span><h1>¡Felicitaciones!</h1>
+    <div class="card"><p style="font-size:1.2rem">🎉 <b>¡Lo lograste, heroína!</b> Encontraste el QR del <b>nivel ${S.lvl+1}</b>: ${L.title}.</p>
+    <p>${S.lvl+1===LEVELS.length?'Este es el último nivel. ¡Ya casi tenés el Guantelete del Infinito!':'Ahora superá el quiz para recibir la próxima pista.'}</p>
+    <button class="btn" id="go2">¡Empezar nivel ${S.lvl+1}!</button></div>`;
+    $('#go2').onclick=()=>{S.phase='quiz';save();render()};
   }else if(S.phase==='quiz'){
     const q=L.qs[S.qi];
     app.innerHTML=`<span class="tag">NIVEL ${S.lvl+1} de ${LEVELS.length}</span><h2>${L.title}</h2>
@@ -154,15 +157,8 @@ function render(){
     <h1>${last?'¡Lo lograste!':'¡Bien hecho!'}</h1>
     <div class="card"><div class="clue">${L.clue}</div>
     ${last?'<button class="btn alt" id="re">Volver a empezar</button>':`
-    <button class="btn" id="scan">📷 Escanear QR</button>
-    <button class="btn alt" id="pic">📸 Sacar foto del QR</button><input type="file" id="file" accept="image/*" capture="environment" hidden>
-    <div id="scanbox" hidden><video id="vid" playsinline muted></video></div>
-    <p class="msg" id="m"></p>
-    <small>¿No anda la cámara? Escribí el código que aparece junto al QR:</small>
-    <input id="cod" placeholder="CÓDIGO" autocomplete="off">
-    <button class="btn alt" id="ok">Validar código</button>`}</div>`;
+    <p>📱 Cuando encuentres el QR, <b>escanealo con la cámara de tu celular</b>. Te va a llevar directo al siguiente nivel.</p>`}</div>`;
     if(last)$('#re').onclick=()=>{S={lvl:0,qi:0,phase:'intro'};save();render()};
-    else{$('#scan').onclick=startScan;$('#ok').onclick=()=>tryCode($('#cod').value);$('#pic').onclick=()=>$('#file').click();$('#file').onchange=e=>readPhoto(e.target.files[0])}
   }
 }
 
@@ -176,61 +172,6 @@ function answer(b,q){
     if(S.qi>=L.qs.length){S.phase='clue';S.qi=0}
     save();render();
   },600);
-}
-
-function msg(t){const m=$('#m');if(m)m.textContent=t}
-function tryCode(v){
-  const next=LEVELS[S.lvl+1];
-  v=String(v).split('#').pop();if(next&&norm(v)===norm(next.code)){
-    stopScan();S.lvl++;S.qi=0;S.phase='quiz';save();render();return true;
-  }
-  const t=String(v).trim(),lv=LEVELS.findIndex(l=>l.code&&norm(l.code)===norm(t));msg(lv>=0?'Ese QR es del nivel '+(lv+1)+', todavía no te toca. Revisá tu pista.':'Leí «'+t.slice(0,30)+'», pero no es un QR de esta misión.');return false;
-}
-
-async function startScan(){
-  if(typeof jsQR==='undefined'){msg('No cargó el lector de QR. Revisá la conexión y recargá la página.');return}
-  stopScan();
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-    const v=$('#vid');v.srcObject=stream;await v.play();$('#scanbox').hidden=false;
-    msg('Apuntá la cámara al QR…');
-    const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
-    let last=0;
-    const tick=()=>{
-      if(!stream)return;
-      if(v.readyState===4){
-        c.width=v.videoWidth;c.height=v.videoHeight;x.drawImage(v,0,0);
-        const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);
-        if(r&&r.data&&Date.now()-last>1500){last=Date.now();if(tryCode(r.data))return}
-      }
-      raf=requestAnimationFrame(tick);
-    };
-    tick();
-  }catch(e){stopScan();const b=$('#scanbox');if(b)b.hidden=true;msg(e&&e.name==='NotAllowedError'?'La cámara está bloqueada (permiso denegado, o no permitido dentro de esta ventana). Abrí el link en Chrome o Safari, o usá «Sacar foto del QR».':'No pude abrir la cámara ('+((e&&e.name)||'error')+'). Usá «Sacar foto del QR» o el código manual.')}
-}
-function readPhoto(f){
-  if(!f)return;
-  if(typeof jsQR==='undefined'){msg('No cargó el lector de QR. Recargá la página.');return}
-  msg('Leyendo foto…');
-  const fr=new FileReader();
-  fr.onerror=()=>msg('No pude abrir la foto.');
-  fr.onload=()=>{
-    const im=new Image();
-    im.onerror=()=>msg('No pude abrir la foto.');
-    im.onload=()=>{
-      const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');
-      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
-      const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);
-      const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'});
-      if(r&&r.data)tryCode(r.data);else msg('No pude leer ningún QR en la foto. Acercate, con buena luz y el QR entero en el cuadro.');
-    };
-    im.src=fr.result;
-  };
-  fr.readAsDataURL(f);
-}
-function stopScan(){
-  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
-  if(raf)cancelAnimationFrame(raf);
 }
 
 const QRT={1:{c:"#0b6b4a",s:"tree"},2:{c:"#1d3f9c",s:"reactor"},3:{c:"#4b1d82",s:"paw"},4:{c:"#7a1a8a",s:"stone"},5:{c:"#b3171b",s:"shield"}};
