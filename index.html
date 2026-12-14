@@ -82,37 +82,37 @@ const LEVELS=[
    {q:"¿Cuál es el nombre real de Iron Man?",o:["Bruce Banner","Tony Stark","Steve Rogers","Clint Barton"],a:1},
    {q:"¿De qué material es el escudo del Capitán América?",o:["Adamantium","Uru","Vibranium","Acero común"],a:2},
    {q:"¿De dónde viene Thor?",o:["Wakanda","Titán","Asgard","Xandar"],a:2}],
-  clue:"Tu primera pista: buscá el siguiente QR en un lugar donde se guardan los alimentos fríos. ¡Pero ojo, puede estar pegado en cualquier lado! (CAMBIAR POR LA PISTA REAL)"},
+  clue:"Primera pista: el próximo QR está donde guardamos las galletitas… esas que perdieron toda su crocancia y quedaron HÚMEDAS. Allí te espera."},
  {title:"Los guardianes",code:"VNG-ESCUDO",
   qs:[
    {q:"¿Cómo se llama el árbol que viaja con los Guardianes de la Galaxia?",o:["Groot","Ent","Drax","Rocket"],a:0},
    {q:"¿Cuántas Gemas del Infinito existen?",o:["Cuatro","Cinco","Seis","Siete"],a:2},
    {q:"¿Quién es el villano principal de Infinity War?",o:["Loki","Ultrón","Hela","Thanos"],a:3}],
-  clue:"Segunda pista: el próximo QR te espera donde descansás después de un día de batalla. (CAMBIAR POR LA PISTA REAL)"},
+  clue:"Segunda pista: ¿dónde dejamos siempre la llave del portón? Justo ahí, junto a la llave, se esconde el próximo QR."},
  {title:"Héroes legendarios",code:"VNG-MARTILLO",
   qs:[
    {q:"¿Qué Gema protege el Doctor Strange en el Ojo de Agamotto?",o:["Tiempo","Mente","Realidad","Poder"],a:0},
    {q:"¿Cuál es el nombre real de Spider-Man en el MCU?",o:["Miles Morales","Peter Parker","Ned Leeds","Harry Osborn"],a:1},
    {q:"¿Qué frase dice Tony Stark antes del chasquido final?",o:["«Yo soy Groot»","«Vengadores, unidos»","«Yo soy Iron Man»","«Wakanda por siempre»"],a:2}],
-  clue:"Tercera pista: el próximo QR está cerca de algo que te lleva de un lugar a otro, como una puerta o una escalera. (CAMBIAR POR LA PISTA REAL)"},
+  clue:"Tercera pista: dicen los rumores que Florencia hizo un boquete. Ese agujero guarda el siguiente secreto. Investigá la zona."},
  {title:"Wakanda",code:"VNG-VIBRANIUM",
   qs:[
    {q:"¿Cómo se llama el rey de Wakanda al inicio de Black Panther?",o:["T’Challa","Killmonger","M’Baku","Okoye"],a:0},
    {q:"¿Cómo se llama la hermana inventora de T’Challa?",o:["Nakia","Okoye","Shuri","Ramonda"],a:2},
    {q:"¿Cuál es el saludo y grito de guerra de Wakanda?",o:["«Wakanda por siempre»","«Excelsior»","«Vengadores, reúnanse»","«Hail Hydra»"],a:0}],
-  clue:"Cuarta pista: el próximo QR está escondido donde se guardan los libros, la ropa o las cosas que nadie usa. (CAMBIAR POR LA PISTA REAL)"},
+  clue:"Cuarta pista: todo lo que ya no queremos ver en casa termina siempre en el mismo lugar. Allí, entre lo descartado, se oculta el próximo QR."},
  {title:"Cósmico",code:"VNG-INFINITO",
   qs:[
    {q:"¿Cómo se llama el mapache parlante de los Guardianes de la Galaxia?",o:["Groot","Rocket","Nebula","Gamora"],a:1},
    {q:"¿Cómo se llama el hermano adoptivo de Thor?",o:["Odín","Heimdall","Loki","Hela"],a:2},
    {q:"¿Cuál es el verdadero nombre de Hulk?",o:["Bruce Banner","Bruce Wayne","Betty Ross","Hank Pym"],a:0}],
-  clue:"Quinta pista: casi llegás. El próximo QR está donde se prepara la comida. (CAMBIAR POR LA PISTA REAL)"},
+  clue:"Quinta pista: antes era bajito, ahora es alto. Se encuentra en tu pieza. Resolvé el acertijo y ahí vas a encontrar el próximo QR."},
  {title:"El gran final",code:"VNG-CHASQUIDO",
   qs:[
    {q:"¿Cómo se llama la inteligencia artificial mayordomo de Tony Stark?",o:["F.R.I.D.A.Y.","J.A.R.V.I.S.","Ultrón","Visión"],a:1},
    {q:"¿Cuál es el nombre real de Black Widow?",o:["Wanda Maximoff","Carol Danvers","Natasha Romanoff","Gamora"],a:2},
    {q:"¿Qué equipo de superhéroes reúne Nick Fury?",o:["Los Vengadores","Los Cuatro Fantásticos","X-Men","Liga de la Justicia"],a:0}],
-  clue:"¡MISIÓN CUMPLIDA, HEROÍNA! Reuniste todas las pistas. Solo falta recuperar el artefacto más poderoso del universo: el Guantelete del Infinito (el cómic de Marvel Must-Have). Lo vas a encontrar en: (CAMBIAR POR EL LUGAR DEL PREMIO)"}
+  clue:"¡MISIÓN CUMPLIDA, HEROÍNA! Reuniste todas las pistas. Solo falta recuperar el artefacto. Último acertijo: muchas veces ponemos una peli de terror, otras de comedia, y mami pone pelis de acción. Pero hoy el verdadero espectáculo no está en lo que se ve, sino el detrás de escena."}
 ];
 const BASE=/claude/.test(location.hostname)?"https://claude.ai/artifact/27NtqJ7Hp4mzZthVyZxEJW":location.href.split('#')[0];
 const INTRO="¡Agente! Te necesitamos. Solo una verdadera heroína puede completar esta misión. Responde cada quiz para recibir la pista del siguiente QR.";
